@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F4EE;
+    color: #1B2230;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Authentic French Fiche Bristol ruled index card surface */
+.bristol-card {
+  background-color: #FFFEFA;
+  background-image:
+    linear-gradient(to right, transparent 42px, rgba(226, 94, 94, 0.24) 42px, rgba(226, 94, 94, 0.24) 43.5px, transparent 43.5px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 29px,
+      rgba(99, 134, 206, 0.14) 29px,
+      rgba(99, 134, 206, 0.14) 30px
+    );
+  background-size: 100% 100%, 100% 30px;
+  background-position: 0 0, 0 14px;
+  box-shadow:
+    0 1px 2px rgba(27, 34, 48, 0.05),
+    0 10px 28px -12px rgba(27, 34, 48, 0.12);
+}
+
+.bristol-notes-input {
+  background-color: rgba(255, 254, 248, 0.88);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(99, 134, 206, 0.18) 27px,
+    rgba(99, 134, 206, 0.18) 28px
+  );
+  line-height: 28px;
+}
+
+/* Subtle paper grain pattern for hero surfaces */
+.studio-grid-bg {
+  background-image: radial-gradient(rgba(27, 34, 48, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideUp 0.22s ease-out both;
+}
+
+/* Print styles for Fiches Bristol and Student Progress Reports */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111827 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-break-after {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .bristol-card {
+    box-shadow: none !important;
+    border: 1.5px solid #CBD5E1 !important;
+  }
+}
