@@ -29,6 +29,7 @@ export const MODULE_STICKERS: Record<string, { emoji: string; vibe: string; shap
   'prepositions-context': { emoji: '📍', vibe: 'In · On · At + Verbs', shapeClass: 'rounded-[18px_26px_14px_24px]' },
   'image-description-layout': { emoji: '🖼️', vibe: 'Describe Any Image', shapeClass: 'rounded-[26px_14px_26px_14px]' },
   'image-analysis-methodology': { emoji: '🔎', vibe: 'Analyse & Comment', shapeClass: 'rounded-[14px_26px_18px_24px]' },
+  'pronunciation-basics': { emoji: '🎧', vibe: 'Speak Clearly!', shapeClass: 'rounded-[24px_14px_24px_14px]' },
 };
 
 export const ACCENT_STYLES: Record<ModuleAccent, AccentStyles> = {
@@ -213,5 +214,18 @@ export const ACCENT_STYLES: Record<ModuleAccent, AccentStyles> = {
     button: 'bg-purple-600 hover:bg-purple-700 text-white',
     bar: 'bg-gradient-to-r from-purple-500 to-indigo-500',
     hex: '#9333EA',
+  },
+  red: {
+    tabBg: 'bg-red-500',
+    tabText: 'text-white',
+    gradBg: 'bg-gradient-to-r from-red-500 via-rose-500 to-amber-500',
+    softBg: 'bg-red-50',
+    softBorder: 'border-red-300',
+    text: 'text-red-700',
+    badge: 'bg-red-100 text-red-950 border-red-300',
+    ring: 'stroke-red-500',
+    button: 'bg-red-500 hover:bg-red-600 text-white',
+    bar: 'bg-gradient-to-r from-red-500 to-orange-500',
+    hex: '#EF4444',
   },
 };

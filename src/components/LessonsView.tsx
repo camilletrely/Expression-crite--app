@@ -14,6 +14,8 @@ import { GRAMMAR_MODULES } from '../data/modules';
 import { ACCENT_STYLES, MODULE_STICKERS } from '../utils/theme';
 import { AudioButton } from './AudioButton';
 import { ImagePositionMap } from './ImagePositionMap';
+import { LessonMindMap } from './LessonMindMap';
+import { TrapSentenceHighlight } from './TrapDiff';
 
 interface LessonsViewProps {
   selectedModuleId: string;
@@ -23,6 +25,37 @@ interface LessonsViewProps {
   onMarkLessonRead: (moduleId: string) => void;
   onOpenFiche: (moduleId: string) => void;
   onPracticeModule: (moduleId: string) => void;
+}
+
+/**
+ * Breaks a paragraph into crisp, scannable bite-sized sentences so students never face a dense wall of text.
+ */
+function splitIntoBullets(text: string): string[] {
+  return text
+    .split(/(?<=[.!?:])\s+(?=[A-Z0-9«"(])/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+}
+
+/**
+ * Highlights quoted English examples ("...") in crisp emerald green pills
+ * and ALL-CAPS grammar keywords in bold indigo so students scan visually.
+ */
+function renderColorCodedRule(sentence: string): React.ReactNode {
+  const parts = sentence.split(/("[^"]+")/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('"') && part.endsWith('"')) {
+      return (
+        <span
+          key={idx}
+          className="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-emerald-100 text-emerald-950 font-extrabold border border-emerald-300"
+        >
+          {part}
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
 }
 
 export const LessonsView: React.FC<LessonsViewProps> = ({
@@ -39,18 +72,33 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
   const sticker = MODULE_STICKERS[mod.id] || { emoji: '✨', vibe: 'Lesson', shapeClass: 'rounded-3xl' };
   const isRead = Boolean(readLessons[mod.id]);
 
+  const ruleBulletsEn = splitIntoBullets(mod.goldenRuleEn);
+  const ruleBulletsFr = splitIntoBullets(mod.goldenRuleFr);
+
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Illustrated Lessons Header Banner */}
       <div className="pop-card rounded-[28px] overflow-hidden bg-gradient-to-r from-sky-50 via-white to-indigo-50">
         <div className="grid grid-cols-1 md:grid-cols-12 items-center">
-          <div className="md:col-span-8 p-5 sm:p-6">
+          <div className="md:col-span-8 p-5 sm:p-6 space-y-2">
             <span className="font-hand text-xl font-bold text-sky-700">
               Visual Grammar Lessons 📖
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1B4B] leading-tight">
-              Clear rules, real traps &amp; B1/B2 upgrades — zero boring textbook jargon.
+              Mind maps, colour-coded bullets &amp; zero walls of text.
             </h1>
+            {/* Visual Colour Legend */}
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-extrabold">
+              <span className="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-300">
+                🔴 Red = Explanation / Why
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300">
+                🟢 Green = Correct Examples
+              </span>
+              <span className="px-2.5 py-1 rounded-full bg-[#FFE066] text-[#1E1B4B] border border-[#1E1B4B]/40">
+                🟡 Yellow = Must Remember
+              </span>
+            </div>
           </div>
           <div className="md:col-span-4 h-36 md:h-full border-t-2 md:border-t-0 md:border-l-2 border-[#1E1B4B] bg-[#FFFBF5]">
             <img
@@ -163,7 +211,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
 
         {/* Main Lesson Content */}
         <article className="lg:col-span-8 xl:col-span-9 space-y-6">
-          {/* Header Card */}
+          {/* 1. Vibrant Title Banner + Instant 1-Line Formula */}
           <div className="pop-card rounded-[28px] overflow-hidden">
             <div className={`${accent.gradBg} px-6 py-4 border-b-2 border-[#1E1B4B] flex flex-wrap items-center justify-between gap-3`}>
               <div className="flex items-center gap-3">
@@ -205,72 +253,118 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
               </div>
             </div>
 
-            <div className="p-6 sm:p-7 space-y-6">
+            <div className="p-6 sm:p-7 space-y-5">
               <div>
-                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1B4B] mb-1.5">
+                <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1B4B] mb-2">
                   {mod.title}
                 </h2>
-                <p className="text-slate-600 text-base font-medium">{mod.tagline}</p>
+                {/* Super clear highlighted takeaway strip */}
+                <div className="inline-block rounded-2xl bg-[#FFF4CC] border-2 border-[#1E1B4B] px-4 py-2.5 text-sm sm:text-base font-extrabold text-[#1E1B4B] shadow-[0_3px_0_#1E1B4B]">
+                  ⭐ Must Remember: {mod.ficheSummaryEn}
+                </div>
               </div>
 
-              {/* The Golden Rule */}
-              <div className={`rounded-3xl border-2 border-[#1E1B4B] p-5 ${accent.softBg} shadow-[0_4px_0_#1E1B4B]`}>
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-2 text-[#1E1B4B]">
-                  <Lightbulb className={`w-4 h-4 ${accent.text}`} />
-                  <span className="marker-highlight">The Golden Rule</span>
+              {/* Bite-Sized Explanation Bullets (RED for explanations!) */}
+              <div className="rounded-3xl border-2 border-rose-300 bg-rose-50/75 p-5 space-y-3">
+                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                  <Lightbulb className="w-4 h-4 text-rose-600" />
+                  <span>How It Works — Step-by-Step Explanation</span>
                 </div>
-                <p className="text-[#1E1B4B] text-sm sm:text-base leading-relaxed font-semibold">
-                  {mod.goldenRuleEn}
-                </p>
+                <ul className="space-y-2.5">
+                  {ruleBulletsEn.map((sentence, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-sm sm:text-base leading-relaxed">
+                      <span className="mt-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
+                      <span className="font-bold text-rose-800">{renderColorCodedRule(sentence)}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 {showFrenchTips && (
-                  <div className="mt-4 pt-3.5 border-t-2 border-dashed border-[#1E1B4B]/20 flex items-start gap-2.5 text-sm text-indigo-950 leading-relaxed bg-white/70 rounded-2xl p-3.5">
-                    <Languages className="w-4 h-4 text-indigo-700 shrink-0 mt-0.5" />
-                    <div>
-                      <span className="font-extrabold text-indigo-800">Astuce FR : </span>
-                      {mod.goldenRuleFr}
+                  <div className="mt-3 pt-3 border-t-2 border-dashed border-rose-300 space-y-2 bg-white/85 rounded-2xl p-4">
+                    <div className="flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-800">
+                      <Languages className="w-4 h-4 text-indigo-700" />
+                      <span>Explication en français (Astuce Lycée)</span>
                     </div>
+                    <ul className="space-y-1.5">
+                      {ruleBulletsFr.map((frLine, i) => (
+                        <li key={i} className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-indigo-950 leading-relaxed">
+                          <span className="text-rose-600 font-extrabold">▸</span>
+                          <span>{frLine}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
 
-              {/* Visual Image Position Map for Image Description Module */}
+              {/* Visual Image Position Map for Module #13 */}
               {mod.id === 'image-description-layout' && (
                 <ImagePositionMap showFrenchTips={showFrenchTips} />
               )}
-
-              {/* Essential Takeaways */}
-              <div>
-                <h3 className="font-display text-xl font-extrabold text-[#1E1B4B] mb-3">
-                  Key Rules to Remember 📌
-                </h3>
-                <ul className="space-y-3">
-                  {mod.keyPointsEn.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm bg-[#FFFBF5] rounded-2xl p-3.5 border-2 border-[#1E1B4B]/10">
-                      <span className={`mt-0.5 w-6 h-6 rounded-full flex items-center justify-center text-xs font-extrabold text-white shrink-0 ${accent.tabBg}`}>
-                        {idx + 1}
-                      </span>
-                      <div>
-                        <p className="font-bold text-[#1E1B4B]">{point}</p>
-                        {showFrenchTips && mod.keyPointsFr[idx] && (
-                          <p className="text-xs text-indigo-800 font-medium mt-1">FR : {mod.keyPointsFr[idx]}</p>
-                        )}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </div>
 
-          {/* Visual Pattern Table */}
+          {/* 2. Interactive Visual Mind Map */}
+          <LessonMindMap mod={mod} showFrenchTips={showFrenchTips} />
+
+          {/* 3. Pronunciation Spotlight (Kept prominent & joyful!) */}
+          {mod.pronunciation && mod.pronunciation.length > 0 && (
+            <div className="pop-card rounded-[28px] p-6 bg-gradient-to-br from-sky-50/80 via-white to-violet-50/70">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-[#1E1B4B]">
+                    🎧 Pronunciation Spotlight
+                  </h3>
+                  <p className="text-sm font-semibold text-slate-600">
+                    Tap the audio buttons to train your ear and speak with confidence!
+                  </p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {mod.pronunciation.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="rounded-3xl border-2 border-[#1E1B4B] bg-white p-4 shadow-[0_4px_0_#1E1B4B] flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-display font-extrabold text-lg text-[#1E1B4B]">{item.word}</span>
+                          <span className="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFE066] text-[#1E1B4B] border border-[#1E1B4B]">
+                            {item.ipa}
+                          </span>
+                        </div>
+                        <AudioButton text={item.word.replace(/\s*\/\s*/g, '. ')} />
+                      </div>
+                      <p className="text-xs sm:text-sm font-bold text-rose-700 leading-relaxed">
+                        • {item.noteEn}
+                      </p>
+                      {showFrenchTips && (
+                        <p className="text-xs font-semibold text-indigo-800 bg-indigo-50/80 rounded-xl px-2.5 py-1.5">
+                          FR : {item.noteFr}
+                        </p>
+                      )}
+                    </div>
+                    <div className="pt-2.5 border-t-2 border-dashed border-slate-200 flex items-center justify-between gap-2">
+                      <span className="text-xs sm:text-sm font-bold text-emerald-900">
+                        “{item.sampleSentence}”
+                      </span>
+                      <AudioButton text={item.sampleSentence} label="Play" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* 4. Colour-Coded Quick Reference Cheat-Sheet */}
           <div className="pop-card rounded-[28px] p-6">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <h3 className="font-display text-xl font-extrabold text-[#1E1B4B]">
-                Quick Reference Cheat-Sheet ⚡
+                ⚡ Quick Reference Table
               </h3>
               <span className="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full flex items-center gap-1">
-                <Volume2 className="w-3.5 h-3.5" /> Tap Listen to hear native pronunciation
+                <Volume2 className="w-3.5 h-3.5" /> Tap Listen to hear every example
               </span>
             </div>
 
@@ -278,20 +372,22 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr className="border-b-2 border-[#1E1B4B] text-xs uppercase tracking-wider text-[#1E1B4B]">
-                    {mod.tableHeaders.map((h, i) => (
-                      <th key={i} className="py-2.5 pr-4 font-extrabold">
-                        {h}
-                      </th>
-                    ))}
+                    <th className="py-2.5 pr-4 font-extrabold">{mod.tableHeaders[0]}</th>
+                    <th className="py-2.5 pr-4 font-extrabold text-rose-700">{mod.tableHeaders[1]}</th>
+                    <th className="py-2.5 pr-4 font-extrabold text-emerald-800">{mod.tableHeaders[2]}</th>
                     <th className="py-2.5 text-right font-extrabold">Audio</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200/80">
                   {mod.patternRows.map((row, idx) => (
                     <tr key={idx} className="hover:bg-[#FFF8E6] transition-colors">
-                      <td className="py-3.5 pr-4 font-extrabold text-[#1E1B4B] whitespace-nowrap">{row.col1}</td>
-                      <td className="py-3.5 pr-4 text-slate-700 font-medium">{row.col2}</td>
-                      <td className="py-3.5 pr-4 text-[#1E1B4B] font-semibold">{row.col3}</td>
+                      <td className="py-3.5 pr-4 whitespace-nowrap">
+                        <span className={`inline-block px-2.5 py-1 rounded-xl text-xs font-extrabold border ${accent.badge}`}>
+                          {row.col1}
+                        </span>
+                      </td>
+                      <td className="py-3.5 pr-4 text-rose-700 font-bold">{row.col2}</td>
+                      <td className="py-3.5 pr-4 text-emerald-950 font-bold">{row.col3}</td>
                       <td className="py-3.5 text-right">
                         {row.audio && <AudioButton text={row.audio} label="Listen" />}
                       </td>
@@ -302,87 +398,57 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             </div>
           </div>
 
-          {/* Pronunciation Lab */}
-          {mod.pronunciation && mod.pronunciation.length > 0 && (
-            <div className="pop-card rounded-[28px] p-6 bg-gradient-to-br from-sky-50/70 via-white to-violet-50/60">
-              <h3 className="font-display text-xl font-extrabold text-[#1E1B4B] mb-1">
-                🎧 Pronunciation Spotlight
-              </h3>
-              <p className="text-sm font-medium text-slate-600 mb-4">
-                Train your ear so speaking &amp; spelling click together!
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {mod.pronunciation.map((item, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-3xl border-2 border-[#1E1B4B] bg-white p-4 shadow-[0_4px_0_#1E1B4B] flex flex-col justify-between gap-3"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <div>
-                          <span className="font-display font-extrabold text-lg text-[#1E1B4B]">{item.word}</span>
-                          <span className="ml-2 text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#FFE066] text-[#1E1B4B] border border-[#1E1B4B]">
-                            {item.ipa}
-                          </span>
-                        </div>
-                        <AudioButton text={item.word.replace(/\s*\/\s*/g, '. ')} />
-                      </div>
-                      <p className="text-xs font-medium text-slate-700 leading-relaxed">{item.noteEn}</p>
-                      {showFrenchTips && (
-                        <p className="text-xs font-semibold text-indigo-800 mt-1">FR : {item.noteFr}</p>
-                      )}
-                    </div>
-                    <div className="pt-2.5 border-t-2 border-dashed border-slate-200 flex items-center justify-between gap-2">
-                      <span className="text-xs font-semibold italic text-[#1E1B4B]">“{item.sampleSentence}”</span>
-                      <AudioButton text={item.sampleSentence} label="Play" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Common Trap vs. Correct English */}
+          {/* 5. Classic High-School Traps (NO STRIKETHROUGH — clean boxed highlight on the exact error!) */}
           <div className="pop-card rounded-[28px] p-6">
-            <h3 className="font-display text-xl font-extrabold text-[#1E1B4B] mb-4">
-              Classic High-School Traps vs. Clean English 🎯
-            </h3>
+            <div className="mb-4">
+              <h3 className="font-display text-xl font-extrabold text-[#1E1B4B]">
+                🚨 Spot the Classic Traps (Mistake Highlighted Clearly!)
+              </h3>
+              <p className="text-xs font-semibold text-slate-600 mt-0.5">
+                Look at the <span className="px-1.5 py-0.5 rounded bg-rose-200 text-rose-950 font-extrabold">red box</span> to see the exact error, and the <span className="px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-950 font-extrabold">green box</span> for the fix.
+              </p>
+            </div>
             <div className="space-y-4">
               {mod.traps.map((trap, idx) => (
                 <div
                   key={idx}
                   className="rounded-3xl border-2 border-[#1E1B4B] overflow-hidden bg-white shadow-[0_3px_0_#1E1B4B]"
                 >
-                  <div className="px-4 py-2.5 bg-[#FFF4CC] border-b-2 border-[#1E1B4B] flex items-center justify-between">
+                  <div className="px-4 py-2.5 bg-[#FFF4CC] border-b-2 border-[#1E1B4B] flex items-center justify-between gap-2">
                     <span className="text-xs font-extrabold uppercase tracking-wider text-[#1E1B4B]">
                       🚨 Trap #{idx + 1}: {trap.label}
                     </span>
                     <AudioButton text={trap.right} label="Hear correct" />
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 divide-y-2 md:divide-y-0 md:divide-x-2 divide-[#1E1B4B]/15">
-                    <div className="p-4 bg-rose-50/75">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-rose-700 mb-1">
-                        <XCircle className="w-4 h-4" /> Don&apos;t write this
+                    <div className="p-4 bg-rose-50/70">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-rose-700 mb-2">
+                        <XCircle className="w-4 h-4" /> Mistake (Don&apos;t write this)
                       </div>
-                      <p className="text-sm font-bold text-rose-950 line-through decoration-rose-500 decoration-2">
-                        {trap.wrong}
-                      </p>
+                      <TrapSentenceHighlight wrong={trap.wrong} right={trap.right} variant="wrong" />
                     </div>
-                    <div className="p-4 bg-emerald-50/75">
-                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 mb-1">
-                        <CheckCircle2 className="w-4 h-4" /> Write this instead!
+                    <div className="p-4 bg-emerald-50/70">
+                      <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 mb-2">
+                        <CheckCircle2 className="w-4 h-4" /> Clean English (Write this!)
                       </div>
-                      <p className="text-sm font-extrabold text-emerald-950">{trap.right}</p>
+                      <TrapSentenceHighlight wrong={trap.wrong} right={trap.right} variant="right" />
                     </div>
                   </div>
-                  <div className="px-4 py-3 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-700 space-y-1">
-                    <p>
-                      <strong className="text-[#1E1B4B]">Why?</strong> {trap.whyEn}
-                    </p>
+                  {/* RED Explanation Box */}
+                  <div className="px-4 py-3.5 bg-white border-t-2 border-dashed border-rose-200 space-y-1.5">
+                    <div className="flex items-start gap-2 text-xs sm:text-sm font-bold text-rose-700">
+                      <span className="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold shrink-0">
+                        WHY?
+                      </span>
+                      <span>{trap.whyEn}</span>
+                    </div>
                     {showFrenchTips && (
-                      <p className="text-indigo-800 font-medium">
-                        <strong>FR :</strong> {trap.whyFr}
-                      </p>
+                      <div className="flex items-start gap-2 text-xs sm:text-sm font-semibold text-indigo-900 pl-1">
+                        <span className="text-rose-600 font-extrabold">▸</span>
+                        <span>
+                          <strong>FR :</strong> {trap.whyFr}
+                        </span>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -390,7 +456,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             </div>
           </div>
 
-          {/* Level Up Your Expression (A2 -> B1/B2) */}
+          {/* 6. Level Up Your Expression (A2 -> B1/B2) */}
           <div className="pop-card rounded-[28px] bg-gradient-to-br from-[#312E81] via-[#4F46E5] to-[#7C3AED] text-white p-6">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#FFE066] mb-1">
               <Sparkles className="w-4 h-4" />
@@ -420,10 +486,10 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                       className="!bg-white !text-[#1E1B4B] !border-[#1E1B4B] shrink-0"
                     />
                   </div>
-                  <p className="text-xs text-white/90 pt-2 border-t border-white/20">
-                    {up.tipEn}
-                    {showFrenchTips && <span className="block text-[#FFE066] font-semibold mt-0.5">FR : {up.tipFr}</span>}
-                  </p>
+                  <ul className="text-xs text-white/95 pt-2 border-t border-white/20 space-y-1">
+                    <li>• {up.tipEn}</li>
+                    {showFrenchTips && <li className="text-[#FFE066] font-semibold">• FR : {up.tipFr}</li>}
+                  </ul>
                 </div>
               ))}
             </div>

@@ -14,7 +14,8 @@ export type ModuleAccent =
   | 'cyan'
   | 'lime'
   | 'pink'
-  | 'purple';
+  | 'purple'
+  | 'red';
 
 export type ExerciseType = 'mcq' | 'fill' | 'spot-error' | 'rewrite';
 

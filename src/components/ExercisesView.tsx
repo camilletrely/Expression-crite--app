@@ -546,7 +546,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
                             if (isActualError) {
                               style = 'bg-emerald-200 border-emerald-600 text-emerald-950';
                             } else if (isSelected && !isActualError) {
-                              style = 'bg-rose-200 border-rose-600 text-rose-950 line-through';
+                              style = 'bg-rose-200 border-rose-600 text-rose-950';
                             } else {
                               style = 'bg-white/60 border-slate-200 text-slate-400';
                             }
