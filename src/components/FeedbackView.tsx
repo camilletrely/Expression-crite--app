@@ -430,6 +430,11 @@ export const FeedbackView: React.FC<FeedbackViewProps> = ({
                           Core
                         </span>
                       )}
+                      {mod.tier === 'methodology' && (
+                        <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                          Methodology
+                        </span>
+                      )}
                       {lessonRead && (
                         <span className="text-[10px] font-bold text-emerald-700">✓ Lesson</span>
                       )}

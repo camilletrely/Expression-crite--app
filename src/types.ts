@@ -11,7 +11,10 @@ export type ModuleAccent =
   | 'orange'
   | 'blue'
   | 'fuchsia'
-  | 'cyan';
+  | 'cyan'
+  | 'lime'
+  | 'pink'
+  | 'purple';
 
 export type ExerciseType = 'mcq' | 'fill' | 'spot-error' | 'rewrite';
 
@@ -50,7 +53,7 @@ export interface GrammarModule {
   number: string;
   title: string;
   shortTitle: string;
-  tier: 'core' | 'level-up';
+  tier: 'core' | 'level-up' | 'methodology';
   levelTag: string;
   accent: ModuleAccent;
   tagline: string;

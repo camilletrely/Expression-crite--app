@@ -2,11 +2,13 @@ import { ExerciseItem } from '../types';
 import { CORE_EXERCISES } from './exercisesCore';
 import { LEVEL_UP_EXERCISES } from './exercisesLevelUp';
 import { EXTRA_EXERCISES } from './exercisesExtra';
+import { METHODOLOGY_AND_PREPOSITIONS_EXERCISES } from './exercisesMethodology';
 
 export const ALL_EXERCISES: ExerciseItem[] = [
   ...CORE_EXERCISES,
   ...LEVEL_UP_EXERCISES,
   ...EXTRA_EXERCISES,
+  ...METHODOLOGY_AND_PREPOSITIONS_EXERCISES,
 ];
 
 export const DIAGNOSTIC_EXERCISES: ExerciseItem[] = ALL_EXERCISES.filter((ex) => ex.isDiagnostic);

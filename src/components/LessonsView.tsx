@@ -13,6 +13,7 @@ import {
 import { GRAMMAR_MODULES } from '../data/modules';
 import { ACCENT_STYLES, MODULE_STICKERS } from '../utils/theme';
 import { AudioButton } from './AudioButton';
+import { ImagePositionMap } from './ImagePositionMap';
 
 interface LessonsViewProps {
   selectedModuleId: string;
@@ -99,7 +100,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             <div className="px-2 py-1.5 font-hand text-lg font-bold text-emerald-700 border-t-2 border-dashed border-[#1E1B4B]/15 pt-3">
               Expression Upgraders 🚀
             </div>
-            <div className="space-y-1.5">
+            <div className="space-y-1.5 mb-4">
               {GRAMMAR_MODULES.filter((m) => m.tier === 'level-up').map((item) => {
                 const active = item.id === mod.id;
                 const itemAccent = ACCENT_STYLES[item.accent];
@@ -117,6 +118,37 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                   >
                     <span className="flex items-center gap-2 truncate">
                       <span className="text-base">{st?.emoji ?? '🚀'}</span>
+                      <span className="truncate">{item.shortTitle}</span>
+                    </span>
+                    {readLessons[item.id] && (
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-emerald-600'}`} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="px-2 py-1.5 font-hand text-lg font-bold text-purple-700 border-t-2 border-dashed border-[#1E1B4B]/15 pt-3">
+              Methodology 🖼️
+            </div>
+            <div className="space-y-1.5">
+              {GRAMMAR_MODULES.filter((m) => m.tier === 'methodology').map((item) => {
+                const active = item.id === mod.id;
+                const itemAccent = ACCENT_STYLES[item.accent];
+                const st = MODULE_STICKERS[item.id];
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => onSelectModule(item.id)}
+                    className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl text-left text-sm font-bold border-2 transition-all cursor-pointer ${
+                      active
+                        ? `${itemAccent.tabBg} ${itemAccent.tabText} border-[#1E1B4B] shadow-[0_3px_0_#1E1B4B]`
+                        : 'border-transparent text-[#1E1B4B]/80 hover:bg-amber-50 hover:border-[#1E1B4B]/20'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2 truncate">
+                      <span className="text-base">{st?.emoji ?? '🖼️'}</span>
                       <span className="truncate">{item.shortTitle}</span>
                     </span>
                     {readLessons[item.id] && (
@@ -201,6 +233,11 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                   </div>
                 )}
               </div>
+
+              {/* Visual Image Position Map for Image Description Module */}
+              {mod.id === 'image-description-layout' && (
+                <ImagePositionMap showFrenchTips={showFrenchTips} />
+              )}
 
               {/* Essential Takeaways */}
               <div>

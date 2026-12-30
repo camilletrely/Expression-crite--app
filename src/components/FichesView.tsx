@@ -16,7 +16,7 @@ interface FichesViewProps {
   onPracticeModule: (moduleId: string) => void;
 }
 
-type FilterMode = 'all' | 'core' | 'level-up' | 'pinned';
+type FilterMode = 'all' | 'core' | 'level-up' | 'methodology' | 'pinned';
 
 export const FichesView: React.FC<FichesViewProps> = ({
   selectedModuleId,
@@ -39,6 +39,7 @@ export const FichesView: React.FC<FichesViewProps> = ({
     return GRAMMAR_MODULES.filter((m) => {
       if (filter === 'core' && m.tier !== 'core') return false;
       if (filter === 'level-up' && m.tier !== 'level-up') return false;
+      if (filter === 'methodology' && m.tier !== 'methodology') return false;
       if (filter === 'pinned' && !pinnedFiches.includes(m.id)) return false;
       if (!q) return true;
       const haystack = [
@@ -149,6 +150,7 @@ export const FichesView: React.FC<FichesViewProps> = ({
                 { id: 'all', label: `All (${GRAMMAR_MODULES.length})` },
                 { id: 'core', label: `Core (${GRAMMAR_MODULES.filter((m) => m.tier === 'core').length})` },
                 { id: 'level-up', label: `Level-Up (${GRAMMAR_MODULES.filter((m) => m.tier === 'level-up').length})` },
+                { id: 'methodology', label: `Methodology (${GRAMMAR_MODULES.filter((m) => m.tier === 'methodology').length})` },
                 { id: 'pinned', label: `Pinned (${pinnedFiches.length})` },
               ] as { id: FilterMode; label: string }[]
             ).map((btn) => (

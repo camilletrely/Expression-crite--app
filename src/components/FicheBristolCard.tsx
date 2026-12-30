@@ -12,6 +12,7 @@ import {
 import { GrammarModule } from '../types';
 import { ACCENT_STYLES, MODULE_STICKERS } from '../utils/theme';
 import { AudioButton } from './AudioButton';
+import { ImagePositionMap } from './ImagePositionMap';
 
 interface FicheBristolCardProps {
   mod: GrammarModule;
@@ -119,6 +120,11 @@ export const FicheBristolCard: React.FC<FicheBristolCardProps> = ({
             </p>
           )}
         </div>
+
+        {/* Interactive Spatial Position Map on Image Description Fiche Bristol */}
+        {mod.id === 'image-description-layout' && (
+          <ImagePositionMap showFrenchTips={showFrenchTips} compact />
+        )}
 
         {/* 2. Watch Out / Piège Classique */}
         <div className="rounded-2xl bg-rose-50 border-2 border-rose-300 px-4 py-3 shadow-[0_3px_0_rgba(244,63,94,0.22)]">

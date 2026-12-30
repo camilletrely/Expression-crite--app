@@ -47,6 +47,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const coreModules = GRAMMAR_MODULES.filter((m) => m.tier === 'core');
   const levelUpModules = GRAMMAR_MODULES.filter((m) => m.tier === 'level-up');
+  const methodologyModules = GRAMMAR_MODULES.filter((m) => m.tier === 'methodology');
 
   const totalExercises = ALL_EXERCISES.length;
   const masteredTotal = ALL_EXERCISES.filter((e) => progress.masteredIds[e.id]).length;
@@ -386,6 +387,27 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {levelUpModules.map(renderModuleCard)}
+        </div>
+      </section>
+
+      {/* Exam Methodology Modules */}
+      <section>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <span className="inline-block font-hand text-xl font-bold text-purple-700 -rotate-1">
+              Part 3 · Oral &amp; Written Exam Toolkit 🖼️🔎
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#1E1B4B]">
+              Image Analysis &amp; Presentation Methodology
+            </h2>
+          </div>
+          <p className="text-sm font-medium text-slate-600">
+            Locate every detail accurately (on the right, at the bottom, in the foreground) and comment like a B2 candidate.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {methodologyModules.map(renderModuleCard)}
         </div>
       </section>
     </div>
