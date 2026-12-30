@@ -208,7 +208,7 @@ export const ExercisesView: React.FC<ExercisesViewProps> = ({
               }`}
             >
               <Compass className="w-4 h-4" />
-              <span>2-Min Diagnostic (10 Qs)</span>
+              <span>2-Min Diagnostic ({DIAGNOSTIC_EXERCISES.length} Qs)</span>
             </button>
 
             <button

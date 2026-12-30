@@ -403,7 +403,7 @@ export const FeedbackView: React.FC<FeedbackViewProps> = ({
           <div className="rounded-xl border border-[#E5DFD3] p-3">
             <div className="text-[11px] font-bold uppercase text-slate-500">Fiches Notes</div>
             <div className="text-lg font-bold font-mono text-[#1B2230]">
-              {Object.values(progress.personalNotes).filter((v) => v.trim().length > 0).length} / 8
+              {Object.values(progress.personalNotes).filter((v) => v.trim().length > 0).length} / {GRAMMAR_MODULES.length}
             </div>
             <div className="text-xs text-slate-500">cards annotated</div>
           </div>

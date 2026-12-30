@@ -8,7 +8,10 @@ export type ModuleAccent =
   | 'violet'
   | 'sky'
   | 'emerald'
-  | 'orange';
+  | 'orange'
+  | 'blue'
+  | 'fuchsia'
+  | 'cyan';
 
 export type ExerciseType = 'mcq' | 'fill' | 'spot-error' | 'rewrite';
 

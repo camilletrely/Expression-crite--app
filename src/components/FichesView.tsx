@@ -140,9 +140,9 @@ export const FichesView: React.FC<FichesViewProps> = ({
           <div className="flex flex-wrap items-center gap-1.5">
             {(
               [
-                { id: 'all', label: 'All (8)' },
-                { id: 'core', label: 'Core Priority (5)' },
-                { id: 'level-up', label: 'Level-Up (3)' },
+                { id: 'all', label: `All (${GRAMMAR_MODULES.length})` },
+                { id: 'core', label: `Core Priority (${GRAMMAR_MODULES.filter((m) => m.tier === 'core').length})` },
+                { id: 'level-up', label: `Level-Up (${GRAMMAR_MODULES.filter((m) => m.tier === 'level-up').length})` },
                 { id: 'pinned', label: `Pinned (${pinnedFiches.length})` },
               ] as { id: FilterMode; label: string }[]
             ).map((btn) => (

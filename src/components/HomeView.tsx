@@ -324,7 +324,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </h2>
           </div>
           <p className="text-sm text-slate-600">
-            The 5 high-frequency grammar traps to eliminate first in written & oral exams.
+            The {coreModules.length} high-frequency grammar traps to eliminate first in written & oral exams.
           </p>
         </div>
 
@@ -345,11 +345,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </h2>
           </div>
           <p className="text-sm text-slate-600">
-            Modals, comparatives, and future tenses to write nuanced essays and presentations.
+            Modals, necessity, passive voice, comparatives, and future forms to write nuanced essays and presentations.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {levelUpModules.map(renderModuleCard)}
         </div>
       </section>
