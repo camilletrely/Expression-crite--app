@@ -229,13 +229,14 @@ export function App() {
         )}
       </main>
 
-      <footer className="border-t border-[#E5DFD3] bg-[#F2EEE5] py-5 mt-8 no-print">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <div>
-            <strong className="text-slate-700">Grammar Studio</strong> · High School English Expression Working File
+      <footer className="border-t-2 border-[#1E1B4B] bg-[#FFF4CC]/70 py-5 mt-10 no-print">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-semibold text-[#1E1B4B]/80">
+          <div className="flex items-center gap-1.5">
+            <strong className="font-display font-extrabold text-[#1E1B4B]">Grammar Studio ✨</strong>
+            <span>· High School English Expression Lab</span>
           </div>
           <div>
-            Zero-login · Progress &amp; Fiches Bristol notes stored locally on this device
+            Zero-login · Progress &amp; Fiches Bristol notes saved locally on your device
           </div>
         </div>
       </footer>
