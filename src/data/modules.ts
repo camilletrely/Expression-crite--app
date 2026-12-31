@@ -1423,6 +1423,112 @@ export const GRAMMAR_MODULES: GrammarModule[] = [
       { text: 'Clear communication helps education.', highlight: 'communiCAtion / eduCAtion', note: 'Stress before -tion' },
     ],
   },
+  {
+    id: 'relatives-who-which-that',
+    number: '16',
+    title: 'Relative Pronouns: Who / Which / That (& Which ≠ Witch!)',
+    shortTitle: 'Who / Which / That',
+    tier: 'core',
+    levelTag: 'Core Priority · A2–B2',
+    accent: 'orange',
+    tagline: 'Stop writing "witch" or "wich", pick WHO vs. WHICH cleanly, and master WHICH vs. THAT with commas!',
+    goldenRuleEn:
+      'First, check your spelling: "WHICH" starts with WH- (just like who, what, where, when, why) and has TWO H\'s! "WITCH" (with a T) means a Halloween sorceress, and "wich" does NOT exist. Use "WHO" for PEOPLE ("the student who spoke") and "WHICH" for THINGS, ANIMALS, or IDEAS ("the book which I read"). In essential clauses with NO commas, you can use "THAT" or "WHICH" ("the film that/which won"). After a COMMA (extra info or referring to a whole previous idea), ONLY "WHICH" or "WHO" works — NEVER "THAT"!',
+    goldenRuleFr:
+      '1) Orthographe piège n°1 : « WHICH » appartient à la famille des mots en WH- (who, what, where, when, why, WHICH — avec DEUX H !). « WITCH » (avec un T comme un chapeau pointu) = une sorcière ! Et « wich » n’existe PAS (sauf dans « sandwich ») ! 2) « WHO » = PERSONNES uniquement (« The author who wrote this »). « WHICH » = CHOSES, ANIMAUX ou IDÉES (« The article which I read »). 3) Différence WHICH vs THAT : sans virgule (info essentielle) → THAT ou WHICH ; APRÈS UNE VIRGULE (info bonus ou reprise de toute la phrase = « ce qui ») → WHICH (ou WHO) obligatoire, JAMAIS « THAT » !',
+    keyPointsEn: [
+      'Spelling Rule (WHICH ≠ WITCH ≠ WICH): Always spell the grammar word WH-I-CH (2 H\'s, WH- family!). "Witch" = sorceress; "wich" is a typo!',
+      'WHO = People Only: Use "who" for human beings ("The teacher who helped me", "Teenagers who read daily"). Never use "which" for a person!',
+      'WHICH = Things, Animals & Ideas: Use "which" for objects, places, films, concepts, or animals ("The documentary which we watched yesterday").',
+      'THAT vs. WHICH (No Commas): In defining clauses (essential info, NO commas), BOTH "that" and "which" work for things ("The phone that/which I bought").',
+      'After a Comma (, WHICH / , WHO): In extra-info clauses between commas OR when commenting on a whole sentence ("ce qui"), NEVER use "that" — ONLY "which" (things/ideas) or "who" (people)!',
+    ],
+    keyPointsFr: [
+      'Orthographe : WHICH (famille WH-, deux H) ≠ WITCH (sorcière, avec T) ≠ wich (faute !).',
+      'WHO = humains uniquement (« The woman who won the prize » — jamais « which » pour une personne !).',
+      'WHICH = objets, animaux, idées, concepts (« The film which inspired me »).',
+      'Sans virgule (relative déterminative) : THAT ou WHICH fonctionnent pour les choses (« The app that/which helps me »).',
+      'Après une virgule (info supplémentaire OU « ce qui… ») : JAMAIS « THAT » ! Uniquement « , which » (choses/idées) ou « , who » (personnes).',
+    ],
+    tableHeaders: ['Word / Context', 'Exact Rule & Explanation', 'Correct Example (Tap Listen!)'],
+    patternRows: [
+      { col1: 'WHICH (not witch/wich)', col2: 'Relative pronoun & question word (WH- family, 2 H\'s!)', col3: 'Which topic did you choose for the essay?', audio: 'Which topic did you choose for the essay?' },
+      { col1: 'WITCH (with a T)', col2: 'Noun ONLY = sorceress (Halloween / Salem)', col3: 'The novel tells the story of a witch in 17th-century Salem.', audio: 'The novel tells the story of a witch in seventeenth-century Salem.' },
+      { col1: 'WHO (People)', col2: 'Refers to PEOPLE (never use "which" for humans!)', col3: 'She is the journalist who interviewed the astronaut.', audio: 'She is the journalist who interviewed the astronaut.' },
+      { col1: 'THAT / WHICH (No comma)', col2: 'Essential info identifying a thing — both work!', col3: 'This is the podcast that / which improved my accent.', audio: 'This is the podcast that improved my accent.' },
+      { col1: ', WHICH (After comma)', col2: 'Extra info OR whole previous idea ("ce qui") — NEVER "that"!', col3: 'London, which is a vibrant capital, attracts millions.', audio: 'London, which is a vibrant capital, attracts millions.' },
+      { col1: ', WHICH (Whole clause)', col2: 'Replaces French "ce qui…" after a comma — ONLY "which"!', col3: 'He practised daily, which boosted his confidence.', audio: 'He practised daily, which boosted his confidence.' },
+    ],
+    traps: [
+      {
+        label: 'Spelling "witch" or "wich" Instead of "which"',
+        wrong: 'This is the book witch I read, and I forgot wich page we stopped on.',
+        right: 'This is the book which I read, and I forgot which page we stopped on.',
+        whyEn: 'Grammar word = WH-I-CH (starts with WH- and has TWO H\'s!). "Witch" means sorceress and "wich" does not exist.',
+        whyFr: 'Le pronom s’écrit toujours WHICH (famille WH- + 2 H). « Witch » = sorcière ; « wich » est une faute d’orthographe !',
+      },
+      {
+        label: 'Using "which" for a Person Instead of "who"',
+        wrong: 'The woman which won the Nobel Prize gave an inspiring speech.',
+        right: 'The woman who won the Nobel Prize gave an inspiring speech.',
+        whyEn: '"The woman" is a person → you MUST use WHO (never "which" for human beings!).',
+        whyFr: 'Pour une personne (« the woman »), utilisez toujours WHO, jamais « which » !',
+      },
+      {
+        label: 'Using "that" After a Comma (Non-Defining / Whole Idea)',
+        wrong: 'My phone died during the trip, that was really stressful.',
+        right: 'My phone died during the trip, which was really stressful.',
+        whyEn: 'After a comma (especially referring to the whole previous idea = "ce qui"), "that" is FORBIDDEN — use ONLY "which"!',
+        whyFr: 'Après une virgule (et pour traduire « ce qui »), « that » est INTERDIT → utilisez « , which » !',
+      },
+    ],
+    pronunciation: [
+      {
+        word: 'which / witch',
+        ipa: '/wɪtʃ/',
+        noteEn: 'They sound 100% IDENTICAL when spoken! That is why checking spelling (WHICH vs. WITCH) in essays is essential.',
+        noteFr: 'Prononciation exactement identique (/wɪtʃ/) : soyez donc ultra-vigilant à l’écrit !',
+        sampleSentence: 'Which story about a witch did you prefer?',
+      },
+      {
+        word: 'who',
+        ipa: '/huː/',
+        noteEn: 'The W in "who" is completely SILENT — breathe out the H and stretch the /uː/!',
+        noteFr: 'Le W de « who » est muet : prononcez /huː/ en expirant le H.',
+        sampleSentence: 'Who is the author who wrote this novel?',
+      },
+    ],
+    expressionUpgrades: [
+      {
+        basic: 'Teenagers spend hours on phones. This is bad for their sleep.',
+        upgraded: 'Many teenagers scroll through social media late at night, which seriously disrupts their sleep.',
+        tipEn: 'Linking two choppy sentences with ", which + verb" ("ce qui…") is one of the fastest ways to sound B2 in essays!',
+        tipFr: 'Relier deux phrases courtes avec « , which + verbe » (= « ce qui… ») fluidifie immédiatement votre expression écrite au Bac.',
+      },
+      {
+        basic: 'Malala is a young activist. She fought for girls\' education.',
+        upgraded: 'Malala Yousafzai, who won the Nobel Peace Prize at seventeen, has inspired millions of young people worldwide.',
+        tipEn: 'Use a clean non-defining ", who … ," clause to pack rich cultural context into one fluent sentence.',
+        tipFr: 'Insérer une relative entre virgules (« , who … , ») permet de donner des précisions culturelles avec élégance.',
+      },
+    ],
+    ficheSummaryEn: 'Spell WH-I-CH (≠ witch = sorceress, ≠ wich) · WHO = people · WHICH = things/ideas · No comma = THAT or WHICH · After comma (", which" / ", who") = NEVER "that"!',
+    ficheSummaryFr: 'Orthographe : WHICH (2 H, famille WH-) ≠ witch (sorcière) · WHO = personnes · WHICH = choses/idées · Après une virgule (ou « ce qui ») = WHICH / WHO uniquement, JAMAIS « that » !',
+    ficheChecklist: [
+      'Proofread every "witch" or "wich" in your essay → unless it is about Halloween/Salem, fix it to WHICH!',
+      'Is the noun a PERSON? Use WHO! Is it a THING/ANIMAL/IDEA? Use WHICH (or THAT if no comma).',
+      'Spot a COMMA before the relative pronoun? Delete "that" → use ONLY ", which" or ", who"!',
+      'Upgrade choppy essays with ", which shows / highlights / proves that…" (= "ce qui montre que…")!',
+    ],
+    ficheWatchOutEn: 'Memory trick: "wiTch" has a T like a pointy witch hat 🧙‍♀️ — "WHich" starts with WH like WHO, WHAT, WHERE, WHEN, WHY!',
+    ficheWatchOutFr: 'Astuce visuelle : « wiTch » a un T comme le chapeau pointu de la sorcière 🧙‍♀️ · « WHich » commence par WH comme WHO, WHAT, WHERE, WHEN, WHY !',
+    ficheQuickExamples: [
+      { text: 'The student who answered was right.', highlight: 'who', note: 'Person → WHO (never "which")' },
+      { text: 'Here is the article that / which I mentioned.', highlight: 'that / which', note: 'Thing, no comma → both work' },
+      { text: 'Bath, which is in England, is famous for Jane Austen.', highlight: ', which', note: 'Extra info with commas → NEVER "that"' },
+      { text: 'She revised daily, which improved her grade.', highlight: ', which', note: 'Whole idea ("ce qui") → ONLY "which"' },
+    ],
+  },
 ];
 
 export function getModuleById(id: string): GrammarModule | undefined {

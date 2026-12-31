@@ -4,6 +4,7 @@ import { LEVEL_UP_EXERCISES } from './exercisesLevelUp';
 import { EXTRA_EXERCISES } from './exercisesExtra';
 import { METHODOLOGY_AND_PREPOSITIONS_EXERCISES } from './exercisesMethodology';
 import { PRONUNCIATION_EXERCISES } from './exercisesPronunciation';
+import { RELATIVES_EXERCISES } from './exercisesRelatives';
 
 export const ALL_EXERCISES: ExerciseItem[] = [
   ...CORE_EXERCISES,
@@ -11,6 +12,7 @@ export const ALL_EXERCISES: ExerciseItem[] = [
   ...EXTRA_EXERCISES,
   ...METHODOLOGY_AND_PREPOSITIONS_EXERCISES,
   ...PRONUNCIATION_EXERCISES,
+  ...RELATIVES_EXERCISES,
 ];
 
 export const DIAGNOSTIC_EXERCISES: ExerciseItem[] = ALL_EXERCISES.filter((ex) => ex.isDiagnostic);

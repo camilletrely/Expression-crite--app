@@ -30,6 +30,7 @@ export const MODULE_STICKERS: Record<string, { emoji: string; vibe: string; shap
   'image-description-layout': { emoji: '🖼️', vibe: 'Describe Any Image', shapeClass: 'rounded-[26px_14px_26px_14px]' },
   'image-analysis-methodology': { emoji: '🔎', vibe: 'Analyse & Comment', shapeClass: 'rounded-[14px_26px_18px_24px]' },
   'pronunciation-basics': { emoji: '🎧', vibe: 'Speak Clearly!', shapeClass: 'rounded-[24px_14px_24px_14px]' },
+  'relatives-who-which-that': { emoji: '🔗', vibe: 'Who · Which · That', shapeClass: 'rounded-[16px_26px_16px_26px]' },
 };
 
 export const ACCENT_STYLES: Record<ModuleAccent, AccentStyles> = {
